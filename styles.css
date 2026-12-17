@@ -385,9 +385,10 @@ input[aria-invalid="true"] {
 
 .result-big {
   margin: 2px 0 0;
-  font-size: 38px;
+  font-size: clamp(26px, 9.5vw, 38px);
   line-height: 1.2;
   font-weight: 800;
+  overflow-wrap: anywhere;
   color: var(--brand-strong);
   letter-spacing: 0;
 }
@@ -448,33 +449,6 @@ input[aria-invalid="true"] {
   color: var(--ink);
 }
 .explain p:last-child { margin-bottom: 0; }
-
-.formula {
-  margin: 10px 0;
-  padding: 10px 12px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.formula-label {
-  display: block;
-  font-size: 12.5px;
-  color: var(--ink-soft);
-  margin-bottom: 3px;
-}
-
-.formula code {
-  display: block;
-  direction: ltr;
-  text-align: center;
-  font-family: inherit;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--brand-strong);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
 
 .facts-note {
   margin: 2px 0 0;

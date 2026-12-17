@@ -106,10 +106,10 @@
       name: el.offerName.value.trim()
     };
     if (downRaw && isNaN(data.down)) {
-      return { ok: false, errors: { down: 'اكتب المقدم بأرقام، أو سيب الخانة فاضية لو مفيش مقدم.' } };
+      return { ok: false, errors: { down: 'اكتب المقدم بأرقام، أو خلي الخانة فاضية لو مفيش مقدم.' } };
     }
     if (rateRaw && isNaN(data.rate)) {
-      return { ok: false, errors: { rate: 'اكتب النسبة بأرقام، أو سيبها فاضية لو مفيش فايدة.' } };
+      return { ok: false, errors: { rate: 'اكتب النسبة بأرقام، أو خليها فاضية لو مفيش فايدة.' } };
     }
     var computed = C.computeOffer(data);
     if (computed.ok) computed.name = data.name;
@@ -144,56 +144,31 @@
   /* ---------- النتيجة ---------- */
   function explainBlocks(r) {
     var blocks = [];
-    var monthlyFormula = {
-      kind: 'formula', label: 'القسط الشهري',
-      code: '(' + num(r.financed) + ' + ' + num(r.interest) + ') ÷ ' + num(r.months) + ' = ' + num(r.monthly)
-    };
 
     if (r.interest <= 0.0001) {
-      blocks.push({ kind: 'p', text: 'مفيش فايدة ولا مصاريف على العرض ده، فالقسط = المبلغ اللي هيتقسط ÷ عدد الشهور.' });
-      blocks.push({
-        kind: 'formula', label: 'القسط الشهري',
-        code: num(r.financed) + ' ÷ ' + num(r.months) + ' = ' + num(r.monthly)
-      });
+      blocks.push('مفيش فايدة ولا مصاريف، فبنقسم المبلغ اللي هيتقسط (' + money(r.financed) + ') على ' +
+        num(r.months) + ' شهر، يطلع القسط ' + money(r.monthly) + '.');
     } else if (r.basis === 'monthly') {
-      blocks.push({
-        kind: 'p',
-        text: 'الفايدة بتتحسب على المبلغ اللي هيتقسط بعد المقدم (' + money(r.financed) + ') بنسبة ' + pct(r.rate) +
-          ' في الشهر، ولمدة ' + num(r.months) + ' شهر.'
-      });
-      blocks.push({
-        kind: 'formula', label: 'الفايدة بالجنيه',
-        code: num(r.financed) + ' × ' + pct(r.rate) + ' × ' + num(r.months) + ' = ' + num(r.interest)
-      });
-      blocks.push(monthlyFormula);
+      blocks.push('الفايدة بتتحسب على المبلغ اللي هيتقسط بعد المقدم (' + money(r.financed) + ') بنسبة ' +
+        pct(r.rate) + ' في الشهر لمدة ' + num(r.months) + ' شهر، يعني فايدة ' + money(r.interest) + '.');
+      blocks.push('بنجمع الفايدة على المبلغ فيبقى ' + money(r.totalFinanced) + '، ونقسمه على ' +
+        num(r.months) + ' شهر، يطلع القسط ' + money(r.monthly) + ' في الشهر.');
     } else if (r.basis === 'yearly') {
-      blocks.push({
-        kind: 'p',
-        text: 'النسبة ' + pct(r.rate) + ' في السنة، والمدة ' + num(r.months) + ' شهر، يعني ' +
-          pct(r.totalRatePercent) + ' على المدة كلها.'
-      });
-      blocks.push({
-        kind: 'formula', label: 'الفايدة بالجنيه',
-        code: num(r.financed) + ' × ' + pct(r.totalRatePercent) + ' = ' + num(r.interest)
-      });
-      blocks.push(monthlyFormula);
+      blocks.push('النسبة ' + pct(r.rate) + ' في السنة، والمدة ' + num(r.months) + ' شهر، يعني ' +
+        pct(r.totalRatePercent) + ' على المدة كلها.');
+      blocks.push('بنحسب ' + pct(r.totalRatePercent) + ' من ' + money(r.financed) + '، تطلع فايدة ' +
+        money(r.interest) + '. ونجمعها على المبلغ فيبقى ' + money(r.totalFinanced) + '، ونقسمه على ' +
+        num(r.months) + ' شهر، يطلع القسط ' + money(r.monthly) + ' في الشهر.');
     } else {
-      blocks.push({
-        kind: 'p',
-        text: 'النسبة ' + pct(r.rate) + ' على المدة كلها مرة واحدة (مش في الشهر ولا في السنة).'
-      });
-      blocks.push({
-        kind: 'formula', label: 'الفايدة بالجنيه',
-        code: num(r.financed) + ' × ' + pct(r.rate) + ' = ' + num(r.interest)
-      });
-      blocks.push(monthlyFormula);
+      blocks.push('النسبة ' + pct(r.rate) + ' على المدة كلها مرة واحدة (مش في الشهر ولا في السنة).');
+      blocks.push('بنحسب ' + pct(r.rate) + ' من ' + money(r.financed) + '، تطلع فايدة ' + money(r.interest) +
+        '. ونجمعها على المبلغ فيبقى ' + money(r.totalFinanced) + '، ونقسمه على ' + num(r.months) +
+        ' شهر، يطلع القسط ' + money(r.monthly) + ' في الشهر.');
     }
 
-    blocks.push({
-      kind: 'p',
-      text: 'إجمالي اللي هتدفعه = المقدم ' + money(r.down) + ' + الأقساط ' + money(r.totalFinanced) + ' = ' +
-        money(r.totalPaid) + '، يعني زيادة ' + money(r.extraVsCash) + ' عن سعر الكاش (' + pct(r.extraPercent) + ' من السعر).'
-    });
+    blocks.push('إجمالي اللي هتدفعه: المقدم ' + money(r.down) + ' زايد الأقساط ' + money(r.totalFinanced) +
+      '، يعني ' + money(r.totalPaid) + '. وده زيادة ' + money(r.extraVsCash) + ' عن سعر الكاش، أي ' +
+      pct(r.extraPercent) + ' من السعر.');
     return blocks;
   }
 
@@ -209,22 +184,9 @@
     el.resPeriodRate.textContent = pct(r.totalRatePercent);
 
     el.resExplain.textContent = '';
-    explainBlocks(r).forEach(function (block) {
-      if (block.kind === 'formula') {
-        var box = document.createElement('div');
-        box.className = 'formula';
-        var label = document.createElement('span');
-        label.className = 'formula-label';
-        label.textContent = block.label;
-        var code = document.createElement('code');
-        code.textContent = block.code;
-        box.appendChild(label);
-        box.appendChild(code);
-        el.resExplain.appendChild(box);
-        return;
-      }
+    explainBlocks(r).forEach(function (text) {
       var p = document.createElement('p');
-      p.textContent = block.text;
+      p.textContent = text;
       el.resExplain.appendChild(p);
     });
 

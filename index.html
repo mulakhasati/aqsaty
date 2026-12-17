@@ -46,7 +46,7 @@
       </div>
 
       <div class="field">
-        <label for="down">المقدم <span class="hint">(اختياري — سيبها فاضية لو مفيش مقدم)</span></label>
+        <label for="down">المقدم <span class="hint">(اختياري — خليها فاضية لو مفيش مقدم)</span></label>
         <div class="input-wrap">
           <input id="down" name="down" type="text" inputmode="numeric" placeholder="١٠٬٠٠٠" aria-describedby="downErr" />
           <span class="unit">ج.م</span>
@@ -64,7 +64,7 @@
       </div>
 
       <div class="field">
-        <label for="rate">الفايدة أو المصاريف الإدارية <span class="hint">(سيبها صفر لو مفيش فايدة)</span></label>
+        <label for="rate">الفايدة أو المصاريف الإدارية <span class="hint">(خليها فاضية لو مفيش فايدة)</span></label>
         <div class="input-wrap">
           <input id="rate" name="rate" type="text" inputmode="decimal" placeholder="٢" aria-describedby="rateErr basisHint" />
           <span class="unit">٪</span>
@@ -110,7 +110,7 @@
     <div class="explain">
       <h3>طريقة الحساب</h3>
       <div id="resExplain"></div>
-      <p class="note" id="resNote">الحساب بالفايدة البسيطة (الثابتة) على المبلغ الأصلي. لو العرض بيحسب فايدة متناقصة على المتبقي، القسط بيطلع أقل شوية. اعتمد على عرض الشركة في الآخر.</p>
+      <p class="note" id="resNote">الحساب بالفايدة البسيطة (الثابتة) على المبلغ اللي هيتقسط بعد المقدم. لو العرض بيحسب فايدة متناقصة على المتبقي، القسط بيطلع أقل شوية. اعتمد على عرض الشركة في الآخر.</p>
     </div>
     <button type="button" class="secondary" id="addOfferBtn">ضيف العرض للمقارنة</button>
     <p class="tiny" id="addOfferNote" hidden></p>
@@ -142,7 +142,7 @@
 </footer>
 
 <noscript>
-  <p class="card">التطبيق محتاج جافاسكريبت شغالة في المتصفح عشان يحسب.</p>
+  <p class="card">لازم تشغّل الجافاسكريبت في المتصفح عشان التطبيق يحسب.</p>
 </noscript>
 
 <script src="calc.js"></script>

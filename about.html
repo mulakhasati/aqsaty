@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>عن التطبيق — أقساطي</title>
+<meta name="theme-color" content="#0f766e" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="icons/icon-192.png" alt="" width="34" height="34" />
+    <div class="brand-text">
+      <h1>أقساطي</h1>
+      <p>حاسبة التقسيط</p>
+    </div>
+  </div>
+  <button type="button" id="themeBtn" class="icon-btn" aria-pressed="false" title="الوضع الليلي">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4A8.6 8.6 0 1 1 10.6 3.4a6.9 6.9 0 0 0 10 10Z" fill="currentColor"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></g></svg>
+    <span class="sr-only">تبديل الوضع الليلي</span>
+  </button>
+</header>
+
+<main>
+  <section class="card prose">
+    <h2 style="margin-top:0">عن التطبيق</h2>
+    <p>أقساطي حاسبة تقسيط بسيطة بالجنيه المصري: بتكتب سعر الحاجة والمقدم وعدد الشهور والفايدة، وتطلعلك القسط الشهري وإجمالي اللي هتدفعه والفرق عن الكاش، وتقدر تحط لحد ٤ عروض جنب بعض وتشوف أنهي واحد أرخص.</p>
+
+    <h2>الأرقام تقديرية</h2>
+    <p>الحساب هنا بالفايدة البسيطة (الثابتة) على المبلغ اللي هيتقسط بعد المقدم. عروض الشركات في الحقيقة ممكن تختلف بسبب تقريب القسط، أو مصاريف إدارية وتأمين، أو لأن الشركة بتحسب فايدة متناقصة على المتبقي. <strong>الحساب النهائي دايمًا بيمشي حسب عرض الشركة.</strong></p>
+
+    <h2>طريقة الحساب</h2>
+    <ul>
+      <li>المبلغ اللي هيتقسط = سعر الحاجة − المقدم.</li>
+      <li>الفايدة = المبلغ اللي هيتقسط × النسبة × المدة (حسب ما النسبة شهري ولا سنوي ولا على المدة كلها).</li>
+      <li>القسط الشهري = (المبلغ اللي هيتقسط + الفايدة) ÷ عدد الشهور.</li>
+      <li>إجمالي اللي هتدفعه = المقدم + كل الأقساط.</li>
+    </ul>
+
+    <h2>خصوصيتك</h2>
+    <p>مفيش حسابات ولا تسجيل ولا إعلانات ولا تتبّع. اللي بتكتبه بيتحفظ على تليفونك بس، ومفيش أي بيانات بتطلع من جهازك. لو مسحت بيانات المتصفح، العروض المحفوظة بتتمسح معاها.</p>
+
+    <h2>من غير إنترنت</h2>
+    <p>بعد أول فتح، التطبيق بيشتغل من غير نت. وتقدر تثبته على الشاشة الرئيسية من قائمة المتصفح (تثبيت التطبيق / إضافة للشاشة الرئيسية).</p>
+
+    <p class="back"><a class="link-btn" href="index.html">رجوع للحاسبة</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>أقساطي</strong> — أداة تقديرية للحساب.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var LS = 'aqsaty.theme.v1';
+  var btn = document.getElementById('themeBtn');
+  function saved() {
+    try { var raw = localStorage.getItem(LS); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function apply(theme) {
+    if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
+    else document.documentElement.removeAttribute('data-theme');
+    var dark = theme === 'dark' || (theme !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0b1211' : '#0f766e');
+  }
+  btn.addEventListener('click', function () {
+    var next = saved() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(LS, JSON.stringify(next)); } catch (e) {}
+    apply(next);
+  });
+  apply(saved());
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+})();
+</script>
+</body>
+</html>

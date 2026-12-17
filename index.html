@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>أقساطي — حاسبة التقسيط</title>
+<meta name="description" content="احسب القسط الشهري وإجمالي اللي هتدفعه بالجنيه المصري، شوف الفرق عن الكاش، وقارن لحد ٤ عروض تقسيط جنب بعض. من غير تسجيل، وبتشتغل من غير إنترنت." />
+<meta name="theme-color" content="#0f766e" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="أقساطي" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">روح للحاسبة</a>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="icons/icon-192.png" alt="" width="34" height="34" />
+    <div class="brand-text">
+      <h1>أقساطي</h1>
+      <p>حاسبة التقسيط</p>
+    </div>
+  </div>
+  <button type="button" id="themeBtn" class="icon-btn" aria-pressed="false" title="الوضع الليلي">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4A8.6 8.6 0 1 1 10.6 3.4a6.9 6.9 0 0 0 10 10Z" fill="currentColor"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></g></svg>
+    <span class="sr-only">تبديل الوضع الليلي</span>
+  </button>
+</header>
+
+<main id="main">
+  <section class="card" aria-labelledby="calcTitle">
+    <h2 id="calcTitle" class="card-title">احسب القسط</h2>
+    <form id="calcForm" novalidate autocomplete="off">
+      <div class="field">
+        <label for="price">سعر الحاجة</label>
+        <div class="input-wrap">
+          <input id="price" name="price" type="text" inputmode="numeric" placeholder="١٠٠٬٠٠٠" aria-describedby="priceErr" />
+          <span class="unit">ج.م</span>
+        </div>
+        <p class="err" id="priceErr" role="alert" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="down">المقدم <span class="hint">(اختياري — سيبها فاضية لو مفيش مقدم)</span></label>
+        <div class="input-wrap">
+          <input id="down" name="down" type="text" inputmode="numeric" placeholder="١٠٬٠٠٠" aria-describedby="downErr" />
+          <span class="unit">ج.م</span>
+        </div>
+        <p class="err" id="downErr" role="alert" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="months">عدد الشهور</label>
+        <div class="input-wrap">
+          <input id="months" name="months" type="text" inputmode="numeric" placeholder="١٢" aria-describedby="monthsErr" />
+          <span class="unit">شهر</span>
+        </div>
+        <p class="err" id="monthsErr" role="alert" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="rate">الفايدة أو المصاريف الإدارية <span class="hint">(سيبها صفر لو مفيش فايدة)</span></label>
+        <div class="input-wrap">
+          <input id="rate" name="rate" type="text" inputmode="decimal" placeholder="٢" aria-describedby="rateErr basisHint" />
+          <span class="unit">٪</span>
+        </div>
+        <p class="err" id="rateErr" role="alert" hidden></p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="basisLabel">النسبة دي محسوبة إزاي؟</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="basisLabel">
+          <button type="button" class="seg is-on" role="radio" aria-checked="true" data-basis="monthly">في الشهر</button>
+          <button type="button" class="seg" role="radio" aria-checked="false" data-basis="yearly">في السنة</button>
+          <button type="button" class="seg" role="radio" aria-checked="false" data-basis="total">على المدة</button>
+        </div>
+        <p class="hint-line" id="basisHint">زي ما الشركات بتقول «٢٪ شهريًا»: النسبة بتتحسب كل شهر على المبلغ اللي هيتقسط.</p>
+      </div>
+
+      <div class="field">
+        <label for="offerName">اسم العرض <span class="hint">(اختياري — بيظهر في المقارنة)</span></label>
+        <input id="offerName" name="offerName" type="text" placeholder="مثال: توكيل كذا / عرض المحل" maxlength="40" />
+      </div>
+
+      <button type="submit" class="primary">احسب القسط</button>
+    </form>
+  </section>
+
+  <section class="card result-card" id="resultCard" aria-labelledby="resultTitle" hidden>
+    <h2 id="resultTitle" class="card-title">النتيجة</h2>
+    <div class="result-top">
+      <p class="result-label">القسط الشهري</p>
+      <p class="result-big" id="resMonthly">—</p>
+      <p class="result-sub" id="resMonthlySub"></p>
+    </div>
+    <dl class="facts">
+      <div><dt>إجمالي اللي هتدفعه</dt><dd id="resTotal">—</dd></div>
+      <div><dt>الفايدة بالجنيه</dt><dd id="resInterest">—</dd></div>
+      <div><dt>الفرق عن الكاش</dt><dd id="resExtra">—</dd></div>
+      <div><dt>المقدم</dt><dd id="resDown">—</dd></div>
+      <div><dt>المبلغ اللي هيتقسط</dt><dd id="resFinanced">—</dd></div>
+      <div><dt>النسبة على المدة كلها</dt><dd id="resPeriodRate">—</dd></div>
+    </dl>
+    <p class="facts-note">«الفرق عن الكاش» هو نفس مقدار الفايدة: الفلوس الزيادة اللي هتدفعها فوق سعر الحاجة.</p>
+    <div class="explain">
+      <h3>طريقة الحساب</h3>
+      <div id="resExplain"></div>
+      <p class="note" id="resNote">الحساب بالفايدة البسيطة (الثابتة) على المبلغ الأصلي. لو العرض بيحسب فايدة متناقصة على المتبقي، القسط بيطلع أقل شوية. اعتمد على عرض الشركة في الآخر.</p>
+    </div>
+    <button type="button" class="secondary" id="addOfferBtn">ضيف العرض للمقارنة</button>
+    <p class="tiny" id="addOfferNote" hidden></p>
+  </section>
+
+  <!-- مكان إعلان محجوز (بين النتيجة والمقارنة): بيفضل مخفي وهو فاضي، ومخفي كمان لو مفيش نت. حط كود الشبكة جوه #ad-slot-mid -->
+  <div class="ad-slot" id="ad-slot-mid" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+  <section class="card" id="compareCard" aria-labelledby="compareTitle">
+    <div class="card-head">
+      <h2 id="compareTitle" class="card-title">مقارنة العروض</h2>
+      <button type="button" class="link-btn" id="clearOffers" hidden>امسح الكل</button>
+    </div>
+    <p class="compare-summary" id="compareSummary" hidden></p>
+    <div id="offersList" class="offers"></div>
+    <p class="empty" id="offersEmpty">لسه مفيش عروض في المقارنة. احسب عرض واضغط «ضيف العرض للمقارنة» — تقدر تحط لحد ٤ عروض وتشوف أنهي واحد أرخص.</p>
+  </section>
+
+  <!-- مكان إعلان محجوز (آخر الشاشة الرئيسية): بيفضل مخفي وهو فاضي، ومخفي كمان لو مفيش نت. حط كود الشبكة جوه #ad-slot-bottom -->
+  <div class="ad-slot" id="ad-slot-bottom" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <p><strong>أقساطي</strong> — أداة تقديرية للحساب. الأرقام النهائية بتمشي حسب عرض الشركة.</p>
+  <p class="footer-links">
+    <a href="about.html">عن التطبيق</a>
+    <button type="button" class="ghost-btn" id="installBtn" hidden>ثبّت التطبيق على الشاشة الرئيسية</button>
+  </p>
+</footer>
+
+<noscript>
+  <p class="card">التطبيق محتاج جافاسكريبت شغالة في المتصفح عشان يحسب.</p>
+</noscript>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

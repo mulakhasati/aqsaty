@@ -1,5 +1,5 @@
 /* أقساطي — service worker: التطبيق يشتغل من غير إنترنت بعد أول فتح */
-var VERSION = 'aqsaty-v1';
+var VERSION = 'aqsaty-v2';
 var ASSETS = [
   './',
   './index.html',
